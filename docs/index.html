@@ -38,6 +38,17 @@ loads a single copy of each.</p>
 <p>The JavaScript is minified ES2024, with source maps, that leaves its dependencies to your bundler, and the stylesheets
 are standard CSS without vendor prefixes: add the prefixes your browser targets need in your application's build, e.g.
 with Autoprefixer or Lightning CSS.</p>
+<h3 id="in-a-form" class="tsd-anchor-link">In a form<a href="#in-a-form" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
+<p>The editable text is named &quot;Markdown&quot; or &quot;WYSIWYG&quot; after its mode. To name it after a form field's label, describe it,
+or mark it required or invalid, give it ARIA attributes with the <code>contentAttributes</code> option, or later with
+<code>setContentAttributes()</code>, which changes only the attributes it's given and removes the ones given as <code>undefined</code>.
+They're on the text of both modes, so they stay when the mode changes; <code>getContentAttributes()</code> returns them.</p>
+<pre><code class="ts"><span class="hl-6">const</span><span class="hl-1"> </span><span class="hl-7">editor</span><span class="hl-1"> = </span><span class="hl-6">new</span><span class="hl-1"> </span><span class="hl-0">Editor</span><span class="hl-1">({</span><br/><span class="hl-1">    </span><span class="hl-5">el:</span><span class="hl-1"> </span><span class="hl-5">document</span><span class="hl-1">.</span><span class="hl-0">querySelector</span><span class="hl-1">(</span><span class="hl-2">&#39;#editor&#39;</span><span class="hl-1">)!,</span><br/><span class="hl-1">    </span><span class="hl-5">contentAttributes:</span><span class="hl-1"> { </span><span class="hl-2">&#39;aria-labelledby&#39;</span><span class="hl-5">:</span><span class="hl-1"> </span><span class="hl-2">&#39;notes-label&#39;</span><span class="hl-1">, </span><span class="hl-2">&#39;aria-describedby&#39;</span><span class="hl-5">:</span><span class="hl-1"> </span><span class="hl-2">&#39;notes-hint&#39;</span><span class="hl-1">, </span><span class="hl-2">&#39;aria-required&#39;</span><span class="hl-5">:</span><span class="hl-1"> </span><span class="hl-6">true</span><span class="hl-1"> }</span><br/><span class="hl-1">})</span><br/><br/><span class="hl-5">editor</span><span class="hl-1">.</span><span class="hl-0">setContentAttributes</span><span class="hl-1">({ </span><span class="hl-2">&#39;aria-invalid&#39;</span><span class="hl-5">:</span><span class="hl-1"> </span><span class="hl-6">true</span><span class="hl-1">, </span><span class="hl-2">&#39;aria-describedby&#39;</span><span class="hl-5">:</span><span class="hl-1"> </span><span class="hl-2">&#39;notes-hint notes-error&#39;</span><span class="hl-1"> })</span><br/><span class="hl-5">editor</span><span class="hl-1">.</span><span class="hl-0">setContentAttributes</span><span class="hl-1">({ </span><span class="hl-2">&#39;aria-invalid&#39;</span><span class="hl-5">:</span><span class="hl-1"> </span><span class="hl-6">undefined</span><span class="hl-1">, </span><span class="hl-2">&#39;aria-describedby&#39;</span><span class="hl-5">:</span><span class="hl-1"> </span><span class="hl-2">&#39;notes-hint&#39;</span><span class="hl-1"> })</span>
+</code><button type="button">Copy</button></pre>
+
+<p>The attributes are <code>aria-label</code>, <code>aria-labelledby</code>, <code>aria-describedby</code>, <code>aria-invalid</code> and <code>aria-required</code>; <code>false</code> or
+an empty string leaves one out, and the mode's name is the <code>aria-label</code> unless <code>aria-label</code> or <code>aria-labelledby</code> is
+given.</p>
 <h3 id="entry-points" class="tsd-anchor-link">Entry points<a href="#entry-points" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h3>
 <table>
 <thead>
@@ -126,6 +137,7 @@ with Autoprefixer or Lightning CSS.</p>
 <li><a href="#usage"><span>Usage</span></a></li>
 <li>
 <ul>
+<li><a href="#in-a-form"><span>In a form</span></a></li>
 <li><a href="#entry-points"><span>Entry points</span></a></li></ul></li>
 <li><a href="#development"><span>Development</span></a></li>
 <li><a href="#license"><span>License</span></a></li></ul></div></details></div>
