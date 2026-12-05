@@ -98,6 +98,12 @@
             transform: translateX(12px);
         }
     }
+
+    // the checkbox the keyboard is on is hidden, so the switch shows it, around the knob that sticks out of it
+    input:focus-visible + .switch {
+        outline: var(--uf-scroll-sync-focus-outline);
+        outline-offset: 3px;
+    }
 }
 
 // the Write/Preview tabs: two of 70px overlapping by a border, and the space after them

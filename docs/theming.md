@@ -60,6 +60,7 @@ The variables are listed below; their values are in `src/editor/styles/ui/_varia
 | `--uf-hover-bg-color`, `--uf-selection-bg-color`                                                                          | Hovered menu items, selected table cells                         |
 | `--uf-tooltip-bg-color`                                                                                                   | Tooltips                                                         |
 | `--uf-scroll-sync-color`, `--uf-switch-bg-color`, `--uf-switch-checked-bg-color`, `--uf-switch-knob-color`                | Scroll sync switch                                               |
+| `--uf-scroll-sync-focus-outline`                                                                                          | The scroll sync switch the keyboard is on                        |
 | `--uf-cursor-line-bg-color`                                                                                               | Highlight of the cursor line in the markdown editor              |
 | `--uf-md-widget-bg-color`                                                                                                 | Background of widget text in the markdown editor                 |
 
