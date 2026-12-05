@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [4.1.0](https://github.com/Liquid-JS/underflow/compare/v4.0.0...v4.1.0) (2026-12-05)
+
+### Features
+
+* ARIA attributes of the editable text, with contentAttributes and setContentAttributes() ([0d91d2c](https://github.com/Liquid-JS/underflow/commit/0d91d2c4b0ce205e8620ad9bf9d11669a1bf9edf))
+* focus style for toolbar buttons ([ed3ea6a](https://github.com/Liquid-JS/underflow/commit/ed3ea6a967cc49c98bfe37618d2226fbf0193c9e))
+
+### Bug Fixes
+
+* focus style for the scroll sync switch ([cb1aaad](https://github.com/Liquid-JS/underflow/commit/cb1aaad4b2bcb7387973f63615d823350caaa6e2))
+* scroll sync switch text in the editor's language, one name for its checkbox ([fda6faa](https://github.com/Liquid-JS/underflow/commit/fda6faa4cfe4093989da6c55fdb12ceacf0627fd))
+
 ## [4.0.0](https://github.com/Liquid-JS/underflow/compare/v3.0.0...v4.0.0) (2026-11-21)
 
 ### ⚠ BREAKING CHANGES
