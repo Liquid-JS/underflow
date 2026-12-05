@@ -1,3 +1,5 @@
+@use "sass:meta";
+
 body {
     margin: 0;
     font-family: system-ui, sans-serif;
@@ -31,4 +33,10 @@ main {
     padding: 24px;
     display: grid;
     gap: 16px;
+}
+
+// highlight.js themes colour the code for one background, so the light GitHub theme (imported in main.ts) is paired
+// with the dark one in the editor's and the viewer's dark theme
+.uf-dark {
+    @include meta.load-css("highlight.js/styles/github-dark");
 }

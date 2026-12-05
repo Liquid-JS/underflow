@@ -117,4 +117,5 @@ CLI, use `pkg:` URLs (`@use "pkg:@liquid-js/underflow/scss/editor"`) with `--pkg
 `--load-path=node_modules` for the ProseMirror stylesheet that `editor.scss` loads.
 
 Syntax highlighting in code blocks comes from any [highlight.js theme](https://highlightjs.org/demo) when you use the
-[code syntax highlight plugin](code-syntax-highlight-plugin.md).
+[code syntax highlight plugin](code-syntax-highlight-plugin.md); pair a light one with a dark one for the dark theme, see
+[Dark theme](code-syntax-highlight-plugin.md#dark-theme).
