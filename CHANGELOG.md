@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [4.1.1](https://github.com/Liquid-JS/underflow/compare/v4.1.0...v4.1.1) (2026-12-05)
+
+### Documentation
+
+* a dark highlight.js theme for the dark theme ([488f353](https://github.com/Liquid-JS/underflow/commit/488f353170d987db9310bad9244cb295751ea1c3))
+
 ## [4.1.0](https://github.com/Liquid-JS/underflow/compare/v4.0.0...v4.1.0) (2026-12-05)
 
 ### Features
