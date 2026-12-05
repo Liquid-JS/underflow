@@ -898,6 +898,71 @@ describe('editor', () => {
                 })
             })
 
+            describe('contentAttributes', () => {
+                const editables = () => [mdEditor, wwEditor].map((el) => el.querySelector('[contenteditable]')!)
+
+                it('should give both modes\' text the attributes of the option', () => {
+                    createEditor({
+                        el: container,
+                        contentAttributes: {
+                            'aria-labelledby': 'field-label',
+                            'aria-describedby': 'field-hint',
+                            'aria-required': true,
+                            'aria-invalid': false
+                        }
+                    })
+
+                    editables().forEach((editable) => {
+                        expect(editable).toHaveAttribute('aria-labelledby', 'field-label')
+                        expect(editable).toHaveAttribute('aria-describedby', 'field-hint')
+                        expect(editable).toHaveAttribute('aria-required', 'true')
+                        expect(editable).not.toHaveAttribute('aria-invalid')
+                        // the application names the text, so it isn't named after the mode
+                        expect(editable).not.toHaveAttribute('aria-label')
+                        expect(editable).toHaveAttribute('role', 'textbox')
+                    })
+                })
+
+                it('should change only the attributes given, and remove the ones given as undefined', () => {
+                    createEditor({ el: container, contentAttributes: { 'aria-label': 'Notes', 'aria-describedby': 'hint' } })
+
+                    editor.setContentAttributes({ 'aria-invalid': true, 'aria-describedby': 'error' })
+
+                    editables().forEach((editable) => {
+                        expect(editable).toHaveAttribute('aria-label', 'Notes')
+                        expect(editable).toHaveAttribute('aria-invalid', 'true')
+                        expect(editable).toHaveAttribute('aria-describedby', 'error')
+                    })
+                    expect(editor.getContentAttributes()).toEqual({
+                        'aria-label': 'Notes',
+                        'aria-describedby': 'error',
+                        'aria-invalid': true
+                    })
+
+                    editor.setContentAttributes({ 'aria-label': undefined, 'aria-invalid': undefined })
+
+                    expect(editables()[0]).toHaveAttribute('aria-label', 'Markdown')
+                    expect(editables()[1]).toHaveAttribute('aria-label', 'WYSIWYG')
+                    editables().forEach((editable) => expect(editable).not.toHaveAttribute('aria-invalid'))
+                    expect(Object.keys(editor.getContentAttributes())).toEqual(['aria-describedby'])
+                })
+
+                it('should keep the attributes when the mode changes, and with read-only state', () => {
+                    createEditor({ el: container, contentAttributes: { 'aria-label': 'Notes' } })
+
+                    editor.setContentAttributes({ 'aria-invalid': 'spelling' })
+                    editor.changeMode('wysiwyg')
+                    editor.setReadonly(true)
+                    editor.changeMode('markdown')
+
+                    editables().forEach((editable) => {
+                        expect(editable).toHaveAttribute('aria-label', 'Notes')
+                        expect(editable).toHaveAttribute('aria-invalid', 'spelling')
+                        expect(editable).toHaveAttribute('aria-readonly', 'true')
+                    })
+                })
+            })
+
             it('should expose the preview as a named region that Tab reaches, to scroll it by keyboard', () => {
                 createEditor({ el: container, previewStyle: 'vertical' })
 

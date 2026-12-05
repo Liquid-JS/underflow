@@ -18,6 +18,7 @@ export type {
 export type { HTMLConvertorMap } from './parser/types/renderer'
 export type {
     EditorOptions,
+    ContentAttributes,
     ViewerOptions,
     ExtendedAutolinks,
     LinkAttributes,

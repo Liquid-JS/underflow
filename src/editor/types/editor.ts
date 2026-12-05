@@ -243,6 +243,23 @@ export interface EditorOptions {
     readonly?: boolean
     /** disables the editor, see `setDisabled()`; `false` by default */
     disabled?: boolean
+    /** names, describes or marks the editable text of both modes, see `setContentAttributes()` */
+    contentAttributes?: ContentAttributes
+}
+
+/**
+ * ARIA attributes of the editable text, in both modes, e.g. to name it after a form field's label or mark it
+ * invalid. An attribute that is `undefined`, `false` or empty is left out.
+ */
+export interface ContentAttributes {
+    /** `Markdown` or `WYSIWYG` in the editor's language unless this or `aria-labelledby` is given */
+    'aria-label'?: string
+    /** ids of the elements that name the text, e.g. a form field's label */
+    'aria-labelledby'?: string
+    /** ids of the elements that describe the text, e.g. a hint or an error message */
+    'aria-describedby'?: string
+    'aria-invalid'?: boolean | 'grammar' | 'spelling'
+    'aria-required'?: boolean
 }
 
 /** panels that edit a clicked link or image, or a hovered table, in the WYSIWYG editor (all on by default) */

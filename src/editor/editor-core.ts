@@ -5,6 +5,7 @@ import { MarkdownDocument } from '../parser/markdown-document'
 import { Emitter, EventName, Handler } from './types/event'
 import {
     Base,
+    ContentAttributes,
     EditorOptions,
     EditorPos,
     EditorType,
@@ -142,6 +143,7 @@ class EditorCore {
             toolbarStyle: 'default',
             readonly: false,
             disabled: false,
+            contentAttributes: {},
             ...options
         } as Required<EditorOptions>
 
@@ -243,8 +245,7 @@ class EditorCore {
             autoDirection: this.options.autoDirection
         })
 
-        this.mdEditor.view.dom.setAttribute('aria-label', this.i18n.get('Markdown'))
-        this.wwEditor.view.dom.setAttribute('aria-label', this.i18n.get('WYSIWYG'))
+        this.applyContentAttributes()
 
         this.convertor = new Convertor(
             this.wwEditor.getSchema(),
@@ -414,6 +415,47 @@ class EditorCore {
         // whether the user can change the text
         this.eventEmitter.emit('changeReadonly', readonly || disabled)
         this.eventEmitter.emit('changeDisabled', disabled)
+    }
+
+    /**
+     * Sets ARIA attributes of the editable text, in both modes, e.g. to name it after a form field's label, describe
+     * it or mark it invalid or required; the attributes not given stay as they are, and one given as `undefined` is
+     * removed. They're on the text of both modes, so they stay when the mode changes.
+     */
+    setContentAttributes(attributes: ContentAttributes) {
+        const merged: ContentAttributes = { ...this.options.contentAttributes, ...attributes }
+
+        // one given as undefined is gone, from getContentAttributes() too
+        forEachOwnProperties(attributes, (value, name) => {
+            if (value === undefined) {
+                delete merged[name]
+            }
+        })
+        this.options.contentAttributes = merged
+        this.applyContentAttributes()
+    }
+
+    getContentAttributes(): ContentAttributes {
+        return { ...this.options.contentAttributes }
+    }
+
+    private applyContentAttributes() {
+        const attributes: Record<string, string> = {}
+
+        forEachOwnProperties(this.options.contentAttributes, (value, name) => {
+            if (value === true) {
+                attributes[name] = 'true'
+            } else if (value) {
+                attributes[name] = value
+            }
+        })
+
+        // the text is named after the mode, unless the application names it
+        const named = 'aria-label' in attributes || 'aria-labelledby' in attributes
+        const label = (mode: string): Record<string, string> => (named ? {} : { 'aria-label': this.i18n.get(mode) })
+
+        this.mdEditor.setContentAttributes({ ...label('Markdown'), ...attributes })
+        this.wwEditor.setContentAttributes({ ...label('WYSIWYG'), ...attributes })
     }
 
     changePreviewStyle(style: PreviewStyle) {

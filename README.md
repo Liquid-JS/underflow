@@ -59,6 +59,27 @@ The JavaScript is minified ES2024, with source maps, that leaves its dependencie
 are standard CSS without vendor prefixes: add the prefixes your browser targets need in your application's build, e.g.
 with Autoprefixer or Lightning CSS.
 
+### In a form
+
+The editable text is named "Markdown" or "WYSIWYG" after its mode. To name it after a form field's label, describe it,
+or mark it required or invalid, give it ARIA attributes with the `contentAttributes` option, or later with
+`setContentAttributes()`, which changes only the attributes it's given and removes the ones given as `undefined`.
+They're on the text of both modes, so they stay when the mode changes; `getContentAttributes()` returns them.
+
+```ts
+const editor = new Editor({
+    el: document.querySelector('#editor')!,
+    contentAttributes: { 'aria-labelledby': 'notes-label', 'aria-describedby': 'notes-hint', 'aria-required': true }
+})
+
+editor.setContentAttributes({ 'aria-invalid': true, 'aria-describedby': 'notes-hint notes-error' })
+editor.setContentAttributes({ 'aria-invalid': undefined, 'aria-describedby': 'notes-hint' })
+```
+
+The attributes are `aria-label`, `aria-labelledby`, `aria-describedby`, `aria-invalid` and `aria-required`; `false` or
+an empty string leaves one out, and the mode's name is the `aria-label` unless `aria-label` or `aria-labelledby` is
+given.
+
 ### Entry points
 
 | Import                                                          | Contents                                                                                                                                                                                               |

@@ -20,6 +20,7 @@ import { addWidget } from './plugins/popup-widget'
 import { dropImage } from './plugins/drop-image'
 import { tabOut } from './plugins/tab-out'
 import { readonly as readonlyPlugin, ReadonlyState } from './plugins/readonly'
+import { contentAttributes as contentAttributesPlugin } from './plugins/content-attributes'
 
 export abstract class EditorBase implements Base {
     el: HTMLElement
@@ -48,6 +49,8 @@ export abstract class EditorBase implements Base {
     widgetRules?: WidgetRules
 
     protected readonlyState: ReadonlyState = { readonly: false, disabled: false }
+
+    protected contentAttributes = { current: {} as Record<string, string> }
 
     constructor(eventEmitter: Emitter) {
         this.el = document.createElement('div')
@@ -88,6 +91,7 @@ export abstract class EditorBase implements Base {
         const rules = this.createInputRules()
         const plugins = [
             readonlyPlugin(this.readonlyState),
+            contentAttributesPlugin(this.contentAttributes),
             tabOut(),
             ...this.keymaps,
             keymap({
@@ -179,6 +183,12 @@ export abstract class EditorBase implements Base {
     /** Stops the user from changing the text, and takes it out of the Tab order, see `EditorCore.setDisabled()`. */
     setDisabled(disabled: boolean) {
         this.readonlyState.disabled = disabled
+        this.view.updateState(this.view.state)
+    }
+
+    /** Replaces the attributes of the editable text, see `EditorCore.setContentAttributes()`. */
+    setContentAttributes(attributes: Record<string, string>) {
+        this.contentAttributes.current = attributes
         this.view.updateState(this.view.state)
     }
 
