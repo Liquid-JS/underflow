@@ -24,6 +24,13 @@
             border: 1px solid var(--uf-toolbar-button-active-border-color);
             background-color: var(--uf-toolbar-button-hover-bg-color);
         }
+
+        // the button the keyboard is on, over the hover and active looks
+        &:not(:disabled):focus-visible {
+            border: 1px solid var(--uf-toolbar-button-focus-border-color);
+            background-color: var(--uf-toolbar-button-focus-bg-color);
+            outline: var(--uf-toolbar-button-focus-outline);
+        }
     }
 
     // scroll sync switch: a "Scroll" label, a hidden checkbox and the switch drawn after it
