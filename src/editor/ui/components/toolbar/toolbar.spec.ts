@@ -174,6 +174,21 @@ describe('Default toolbar', () => {
     })
 
     describe('scroll sync button', () => {
+        it('should show its text as text, and keep one name while checked shows the state', () => {
+            const label = getElement('.scroll-sync')
+            const checkbox = label.querySelector('input')!
+
+            expect(label.querySelector('.scroll-sync-text')).toHaveTextContent('Scroll')
+            expect(label.querySelector('.scroll-sync-text')).toHaveAttribute('aria-hidden', 'true')
+            expect(checkbox).toHaveAccessibleName('Auto scroll')
+            expect(checkbox).toBeChecked()
+
+            label.click()
+
+            expect(checkbox).toHaveAccessibleName('Auto scroll')
+            expect(checkbox).not.toBeChecked()
+        })
+
         it('should toggle active state when clicking scroll sync button', () => {
             const scrollSyncSwitch = getElement('.scroll-sync')
 

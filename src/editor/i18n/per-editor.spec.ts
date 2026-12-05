@@ -89,4 +89,12 @@ describe('languages of several editors', () => {
         editors[0].editor.setSelection([1, 4], [1, 4])
         expect(german.querySelector('.uf-toolbar-icons.bold')).toHaveAttribute('aria-describedby', description(german).id)
     })
+
+    it('should show the scroll sync switch in the editor\'s language', () => {
+        const german = create({ language: 'de-DE', previewStyle: 'vertical' })
+        const label = german.querySelector('.scroll-sync')!
+
+        expect(label.querySelector('.scroll-sync-text')).toHaveTextContent(deDE['Scroll'])
+        expect(label.querySelector('input')).toHaveAccessibleName(deDE['Auto scroll'])
+    })
 })

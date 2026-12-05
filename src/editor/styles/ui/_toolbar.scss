@@ -33,41 +33,45 @@
         }
     }
 
-    // scroll sync switch: a "Scroll" label, a hidden checkbox and the switch drawn after it
+    // scroll sync switch: its text, a hidden checkbox and the switch drawn after it, at least 70px wide, wider
+    // for a longer text
     .scroll-sync {
-        display: inline-block;
+        display: inline-flex;
         position: relative;
-        width: 70px;
+
+        // in the middle of its 32px high toolbar item, where the checkbox's baseline put it
+        vertical-align: top;
+        top: 11px;
+        min-width: 70px;
         height: 10px;
-        text-align: center;
         line-height: 10px;
         color: var(--uf-scroll-sync-color);
         cursor: pointer;
 
-        &:before {
-            content: "Scroll";
-            position: absolute;
-            left: 0;
-            font-size: 14px;
-        }
-
-        &.active:before {
+        &.active .scroll-sync-text {
             color: var(--uf-primary-color);
         }
 
         input {
+            position: absolute;
             opacity: 0;
             width: 0;
             height: 0;
+            margin: 0;
         }
     }
 
+    .scroll-sync-text {
+        margin-inline-end: 7px;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
     .switch {
-        position: absolute;
-        top: 0;
-        left: 45px;
-        right: 0;
-        bottom: 0;
+        position: relative;
+        flex: none;
+        width: 25px;
+        margin-inline-start: auto;
         background-color: var(--uf-switch-bg-color);
         transition: 0.4s;
         border-radius: 50px;

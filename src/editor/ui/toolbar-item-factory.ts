@@ -29,13 +29,20 @@ export function createToolbarItemInfo(type: string | ToolbarItemOptions, i18n: I
 
 function createScrollSyncToolbarItem(i18n: I18n): ToolbarItemInfo {
     const label = document.createElement('label')
+    const text = document.createElement('span')
     const checkbox = document.createElement('input')
     const toggleSwitch = document.createElement('span')
 
     label.className = 'scroll-sync active'
     label.setAttribute('role', 'presentation')
 
-    checkbox.setAttribute('aria-label', i18n.get('Auto scroll enabled'))
+    // the checkbox has the longer name, so a screen reader doesn't also read the text
+    text.className = 'scroll-sync-text'
+    text.textContent = i18n.get('Scroll')
+    text.setAttribute('aria-hidden', 'true')
+
+    // the name stays the same, and the checked state says whether it's on
+    checkbox.setAttribute('aria-label', i18n.get('Auto scroll'))
     checkbox.type = 'checkbox'
     checkbox.checked = true
     toggleSwitch.className = 'switch'
@@ -44,16 +51,11 @@ function createScrollSyncToolbarItem(i18n: I18n): ToolbarItemInfo {
         checkbox.addEventListener('change', (ev: Event) => {
             const { checked } = ev.target as HTMLInputElement
 
-            if (checked) {
-                label.classList.add('active')
-                checkbox.setAttribute('aria-label', i18n.get('Auto scroll enabled'))
-            } else {
-                label.classList.remove('active')
-                checkbox.setAttribute('aria-label', i18n.get('Auto scroll disabled'))
-            }
+            label.classList.toggle('active', checked)
             execCommand('toggleScrollSync', { active: checked })
         })
 
+    label.appendChild(text)
     label.appendChild(checkbox)
     label.appendChild(toggleSwitch)
 
