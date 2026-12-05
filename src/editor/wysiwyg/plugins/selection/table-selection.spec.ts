@@ -46,7 +46,7 @@ describe('table selection by mouse', () => {
         wwe = new WysiwygEditor(em, { toDOMAdaptor: new WwToDOMAdaptor({}, {}) })
         document.body.appendChild(wwe.el)
 
-        vi.spyOn(wwe.view, 'posAtCoords').mockImplementation(({ left }) => ({ pos: left, inside: -1 }))
+        vi.spyOn(wwe.view, 'posAtCoords').mockImplementation(({ left }) => ({ pos: left, inside: -1, affinity: 0 }))
 
         setContent(oneLineTrim`
       <table>

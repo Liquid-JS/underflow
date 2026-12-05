@@ -1167,7 +1167,6 @@ describe('editor', () => {
             function pressEnter(el: HTMLElement) {
                 const ev = new KeyboardEvent('keydown', {
                     key: 'Enter',
-                    keyCode: 13,
                     bubbles: true,
                     cancelable: true
                 })
